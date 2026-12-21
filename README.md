@@ -6,7 +6,7 @@ Discover the history beneath your feet with MMM-Archaeology. Explore archaeologi
 
 ## Example
 
-![MMM-Archaeology example](MMM-Archaeo logy.png)
+![MMM-Archaeology example](MMM-Archaeology.png)
 
 The detailed view shows a rotating artefact, period, date, material, discovery region and description, with an optional image.
 
