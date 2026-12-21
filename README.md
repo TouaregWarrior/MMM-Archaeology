@@ -119,9 +119,9 @@ See [DATA_SOURCES.md](DATA_SOURCES.md) for sources, licences, limitations and ad
 
 ## License
 
-[MIT](LICENSE) (module code).
+[MIT](LICENSE)
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md)
 
