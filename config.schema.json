@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MMM-Archaeology configuration",
+  "type": "object",
+  "properties": {
+    "showStatus": {
+      "type": "boolean",
+      "default": true,
+      "description": "Display background update status."
+    },
+    "showStatusProgress": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show progress bar during image processing."
+    },
+    "hideStatusWhenReady": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide final status when processing finishes."
+    },
+    "imageRequestDelay": {
+      "type": "integer",
+      "default": 2000,
+      "description": "Delay between image metadata requests in milliseconds.",
+      "minimum": 1000
+    },
+    "imageMaxRetries": {
+      "type": "integer",
+      "default": 3,
+      "description": "Retries after transient image lookup failures.",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "imageCacheDays": {
+      "type": "integer",
+      "default": 30,
+      "description": "Image cache lifetime in days.",
+      "minimum": 1
+    },
+    "imageRequestTimeout": {
+      "type": "integer",
+      "default": 20000,
+      "description": "Image request timeout in milliseconds.",
+      "minimum": 1000
+    },
+    "liveSearch": {
+      "type": "boolean",
+      "default": true,
+      "description": "Query Wikidata for nearby finds."
+    },
+    "nationalCatalogue": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include the offline national catalogue."
+    },
+    "preferImages": {
+      "type": "boolean",
+      "default": false,
+      "description": "Prioritise finds with photographs."
+    },
+    "requireImages": {
+      "type": "boolean",
+      "default": false,
+      "description": "Display only finds with resolved photographs."
+    },
+    "latitude": {
+      "type": "number",
+      "default": 53.5228,
+      "description": "Search centre latitude.",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "type": "number",
+      "default": -1.1285,
+      "description": "Search centre longitude.",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "locationName": {
+      "type": "string",
+      "default": "Doncaster",
+      "description": "Display label for the search location."
+    },
+    "searchRadiusKm": {
+      "type": "integer",
+      "default": 55,
+      "description": "Search radius in kilometres.",
+      "minimum": 0
+    },
+    "maxRecords": {
+      "type": "integer",
+      "default": 55,
+      "description": "Maximum matching records.",
+      "minimum": 0
+    },
+    "showDistance": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show approximate distance."
+    },
+    "width": {
+      "type": "string",
+      "default": "400px",
+      "description": "Module CSS width."
+    },
+    "header": {
+      "type": "string",
+      "default": "Archaeology",
+      "description": "Module header text."
+    },
+    "fontSize": {
+      "type": "string",
+      "default": "14px",
+      "description": "Body CSS font size."
+    },
+    "lineHeight": {
+      "type": "number",
+      "default": 1.25,
+      "description": "Body line spacing.",
+      "exclusiveMinimum": 0
+    },
+    "minContentHeight": {
+      "type": "string",
+      "default": "145px",
+      "description": "Minimum body CSS height."
+    },
+    "rotationInterval": {
+      "type": "integer",
+      "default": 10000,
+      "description": "Rotation interval in milliseconds.",
+      "minimum": 1000
+    },
+    "updateInterval": {
+      "type": "integer",
+      "default": 86400000,
+      "description": "Refresh interval in milliseconds.",
+      "minimum": 60000
+    },
+    "showUpdateTime": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show last refresh time."
+    },
+    "showPageCounter": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show record counter."
+    },
+    "showLocation": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show discovery region."
+    },
+    "showImage": {
+      "type": "boolean",
+      "default": true,
+      "description": "Retrieve and display photographs."
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show find description."
+    },
+    "debug": {
+      "type": "boolean",
+      "default": false,
+      "description": "Log successful image operations."
+    },
+    "showMaterial": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show object material."
+    },
+    "showType": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show object type."
+    },
+    "useColour": {
+      "type": "boolean",
+      "default": true,
+      "description": "Use colour rather than grayscale."
+    },
+    "randomise": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shuffle records."
+    },
+    "displayMode": {
+      "type": "string",
+      "description": "Set to compact to suppress photographs."
+    },
+    "showFacts": {
+      "type": "boolean",
+      "description": "Optional override for showDescription."
+    },
+    "commonsTextSearch": {
+      "type": "boolean",
+      "default": false,
+      "description": "Enable optional Commons text search for eligible named finds."
+    }
+  },
+  "additionalProperties": false
+}

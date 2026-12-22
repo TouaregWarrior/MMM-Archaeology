@@ -14,7 +14,7 @@ function api(params,host='commons.wikimedia.org'){
 const clean=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim();
 function photo(p){const i=p.imageinfo?.[0],m=i?.extmetadata||{},url=i?.thumburl||i?.url;if(!url||!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)||!m.LicenseShortName?.value)return null;return {image:url,imageCredit:clean(m.Attribution?.value)||clean(m.Artist?.value)||'Wikimedia Commons',imageLicense:clean(m.LicenseShortName.value),imageLicenseUrl:clean(m.LicenseUrl?.value),imageSource:i.descriptionurl};}
 const props={prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:320};
-async function lookup(file){let name=file.split('/').pop();try{name=decodeURIComponent(name);}catch{}const q=await api({action:'query',titles:'File:'+name.replace(/^File:/i,''),redirects:1,...props});return photo(q.pages?.[0]||{});}
+async function lookup(file){let name=file.split('/').pop();try{name=decodeURIComponent(name);}catch{/* Keep the original filename if URI decoding fails. */}const q=await api({action:'query',titles:'File:'+name.replace(/^File:/i,''),redirects:1,...props});return photo(q.pages?.[0]||{});}
 async function articles(titles){
  const result=new Map();if(!titles.length)return result;
  const q=await api({action:'query',titles:titles.join('|'),redirects:1,prop:'pageimages',piprop:'thumbnail|name',pithumbsize:320,pilicense:'free'},'en.wikipedia.org');
